@@ -1,0 +1,651 @@
+/* =====================================
+   BOBAAWORKSPACE - MAIN LOBBY
+   ===================================== */
+
+:root {
+    --paper: #fffdf5;
+    --desk: #ede4d3;
+    --ink: #293d4b;
+    --green: #bdd8b4;
+    --pink: #f8cfda;
+    --yellow: #f4cf58;
+    --blue: #bdd9ee;
+    --purple: #cbbce9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+
+    background-color: var(--desk);
+    background-image:
+        linear-gradient(#7ee61dd8 1px, transparent 1px),
+        linear-gradient(90deg, #a69d8c20 1px, transparent 1px);
+
+    background-size: 25px 25px;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #527dba;
+    outline-offset: 5px;
+}
+
+/* =====================================
+   MAIN LOBBY
+   ===================================== */
+
+#desk {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 25px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* =====================================
+   NOTEBOOK PAPER
+   ===================================== */
+
+.paper {
+    position: relative;
+    width: min(850px, 94%);
+    min-height: 460px;
+    padding: 65px 9% 100px 10%;
+
+    background: repeating-linear-gradient(
+        var(--paper) 0px,
+        var(--paper) 29px,
+        var(--blue) 30px,
+        var(--paper) 31px
+    );
+
+    box-shadow: 8px 15px 40px #50453635;
+    border-radius: 3px 7px 4px 2px;
+
+    transform: rotate(-2deg);
+    animation: paperEntrance 0.85s ease-out both;
+}
+
+
+.paper::before {
+    content: "";
+    position: absolute;
+    left: 7%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e9a0a0;
+}
+
+
+.tape {
+    position: absolute;
+    top: -15px;
+    left: 38%;
+    width: 24%;
+    height: 35px;
+    background: #d4bd8399;
+    transform: rotate(4deg);
+}
+
+/* Notebook holes */
+
+.holes {
+    position: absolute;
+    left: 2%;
+    top: 7%;
+    bottom: 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.holes span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--desk);
+    box-shadow: inset 2px 2px 3px #00000025;
+}
+
+/* =====================================
+   TITLE AND HIGHLIGHT
+   ===================================== */
+
+.edition {
+    color: #728a77;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: fadeUp 0.5s 0.8s both;
+}
+
+.headline {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 25px;
+}
+
+.headline h1 {
+    position: relative;
+    margin: 0;
+    font-size: clamp(20x, 6vw, 65px);
+    letter-spacing: -1px;
+    white-space: nowrap;
+
+    animation: writeTitle 1.7s 1s linear both;
+}
+
+.highlight {
+    position: absolute;
+    inset: 25% -2% 5%;
+    background: #ee8002;
+    transform: rotate(-2deg);
+
+    clip-path: polygon(
+        1% 8%, 99% 0,
+        97% 100%, 0 89%
+    );
+
+    animation: highlightTitle 0.6s 2.75s both;
+}
+
+/* =====================================
+   ANIMATED PENCIL
+   ===================================== */
+
+.pencil {
+    position: absolute;
+    top: -120px;
+    left: 0;
+    width: 20px;
+    height: 155px;
+    pointer-events: none;
+
+    transform-origin: 50% 100%;
+    animation: pencilWriting 2.4s 0.65s both;
+}
+
+.shaft {
+    position: absolute;
+    top: 20px;
+    width: 20px;
+    height: 110px;
+
+    background: linear-gradient(
+        90deg,
+        #d7a227,
+        #ffe080,
+        #f3c346,
+        #d7a227
+    );
+
+    border-radius: 2px;
+}
+
+.eraser {
+    position: absolute;
+    top: 0;
+    width: 20px;
+    height: 24px;
+    background: #ed96aa;
+    border-radius: 5px 5px 0 0;
+}
+
+.metal {
+    position: absolute;
+    top: 17px;
+    width: 20px;
+    height: 13px;
+
+    background: repeating-linear-gradient(
+        #539bcc 0px,
+        #566977 3px,
+        #a5afb7 4px
+    );
+}
+
+.point {
+    position: absolute;
+    top: 130px;
+    width: 20px;
+    height: 25px;
+    background: #dbb48c;
+
+    clip-path: polygon(
+        0 0, 100% 0, 50% 100%
+    );
+}
+
+.point::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 10px;
+    height: 10px;
+    background: #303030;
+
+    clip-path: polygon(
+        0 0, 100% 0, 50% 100%
+    );
+}
+
+/* =====================================
+   HAND-DRAWN SCRIBBLES
+   ===================================== */
+
+.scribble {
+    width: 90%;
+    height: 27px;
+}
+
+.scribble path {
+    fill: none;
+    stroke: #709478;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+
+    animation: drawLine 1s 2.9s forwards;
+}
+
+.star {
+    position: absolute;
+    top: 7%;
+    right: 5%;
+    width: 55px;
+    height: 55px;
+    transform: rotate(15deg);
+}
+
+.star path {
+    fill: none;
+    stroke: #d3a33b;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-dasharray: 250;
+    stroke-dashoffset: 250;
+
+    animation: drawLine 1s 3s forwards;
+}
+
+/* =====================================
+   SUBTITLE AND BUTTON
+   ===================================== */
+
+.subtitle {
+    font-size: clamp(14px, 2.5vw, 22px);
+    animation: fadeUp 0.7s 3.3s both;
+}
+
+.enter {
+    padding: 14px 25px;
+    color: #304c38;
+    background: var(--green);
+    border: 2px solid #54735c;
+    border-radius: 5px 12px 4px 8px;
+    box-shadow: 4px 5px 0 #54735c55;
+
+    animation: fadeUp 0.5s 3.7s both;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.enter:hover {
+    transform: translateY(-5px) rotate(-2deg);
+    box-shadow: 6px 9px 0 #54735c55;
+}
+
+.enter:active {
+    transform: scale(0.96);
+}
+
+/* =====================================
+   STICKY NOTES
+   ===================================== */
+
+.sticky {
+    position: absolute;
+    right: 6%;
+    bottom: 8%;
+    padding: 15px 20px;
+    background: var(--pink);
+    font-size: 14px;
+    color: #805365;
+
+    box-shadow: 4px 6px 10px #53443e22;
+    transform: rotate(7deg);
+    animation: stickyEntrance 0.6s 3.3s both;
+}
+
+.sticky p {
+    margin: 5px 0;
+}
+
+/* =====================================
+   FLOATING PEN
+   ===================================== */
+
+.pen {
+    position: absolute;
+    right: 3%;
+    bottom: 20%;
+    width: 16px;
+    height: 170px;
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #304762,
+        #7894ba,
+        #304762
+    );
+
+    animation: penFloat 4s ease-in-out infinite;
+}
+
+.pen::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    right: -4px;
+    width: 6px;
+    height: 45px;
+    background: #acb5c2;
+    border-radius: 2px;
+}
+
+.pen::after {
+    content: "";
+    position: absolute;
+    bottom: -18px;
+    width: 16px;
+    height: 20px;
+    background: #88959e;
+
+    clip-path: polygon(
+        0 0, 100% 0, 50% 100%
+    );
+}
+
+/* =====================================
+   FLOATING CODE BACKGROUND
+   ===================================== */
+
+#code-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.code-fragment {
+    position: absolute;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    white-space: nowrap;
+    opacity: 0.2;
+
+    animation: codeFloat 20s linear infinite;
+}
+
+/* =====================================
+   WORKSPACE
+   ===================================== */
+
+.inside {
+    width: min(750px, 94%);
+    padding: 35px;
+    background: var(--paper);
+    border-radius: 5px;
+    box-shadow: 8px 15px 40px #50453635;
+}
+
+.inside textarea {
+    display: block;
+    width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    margin: 20px 0;
+    background: #f6f7ee;
+    border: 1px solid #b9c4b1;
+    border-radius: 5px;
+    font-family: monospace;
+    resize: vertical;
+}
+
+.controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.controls button,
+#back {
+    padding: 10px 15px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid #9b9e8d;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* =====================================
+   ANIMATION KEYFRAMES
+   ===================================== */
+
+@keyframes paperEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-100vh) rotate(-15deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-2deg);
+    }
+}
+
+@keyframes writeTitle {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes highlightTitle {
+    from {
+        opacity: 0;
+        scale: 0 1;
+        transform-origin: left;
+    }
+    to {
+        opacity: 1;
+        scale: 1 1;
+        transform-origin: left;
+    }
+}
+
+@keyframes pencilWriting {
+    0% {
+        left: -25%;
+        opacity: 0;
+        transform: rotate(35deg) translateY(-60px);
+    }
+
+    14% {
+        left: 0;
+        opacity: 1;
+        transform: rotate(35deg);
+    }
+
+    35% {
+        left: 25%;
+        transform: rotate(30deg) translateY(3px);
+    }
+
+    55% {
+        left: 55%;
+        transform: rotate(38deg) translateY(-3px);
+    }
+
+    75% {
+        left: 85%;
+        transform: rotate(30deg);
+    }
+
+    87% {
+        left: 98%;
+        transform: rotate(35deg);
+    }
+
+    100% {
+        left: 102%;
+        opacity: 1;
+        transform: rotate(42deg) translateY(-35px);
+    }
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes stickyEntrance {
+    from {
+        opacity: 0;
+        transform: rotate(20deg) scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(7deg) scale(1);
+    }
+}
+
+@keyframes penFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(16deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(10deg);
+    }
+}
+
+@keyframes codeFloat {
+    0% {
+        transform: translateY(100vh) rotate(-5deg);
+        opacity: 0;
+    }
+
+    15%, 85% {
+        opacity: 0.32;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(5deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   REDUCED MOTION
+   ===================================== */
+
+body.still *,
+body.still *::before,
+body.still *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+body.still .scribble path,
+body.still .star path {
+    stroke-dashoffset: 0;
+}
+
+body.still .pencil {
+    left: 100%;
+    transform: rotate(40deg);
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+   ===================================== */
+
+@media (max-width: 600px) {
+
+    .paper {
+        padding: 45px 8% 35px 12%;
+        min-height: 350px;
+    }
+
+    .headline h1 {
+        font-size: clamp(18px, 5.5vw, 32px);
+    }
+
+    .sticky {
+        position: relative;
+        width: fit-content;
+        right: auto;
+        bottom: auto;
+        margin: 30px 0 10px auto;
+    }
+
+    .pen {
+        display: none;
+    }
+
+    .pencil {
+        scale: 0.65;
+        transform-origin: bottom;
+    }
+
+    .star {
+        width: 35px;
+        height: 35px;
+        top: 4%;
+    }
+
+    .edition {
+        font-size: 9px;
+    }
+}
+/* Curiosity notebook expansion */
+[hidden]{display:none!important} #desk{padding:72px 20px 100px} .inside{width:min(1050px,100%);padding:clamp(16px,4vw,40px);background:var(--paper);position:relative;animation:openPage .45s ease both} .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top h2{margin:5px 0;font-size:clamp(24px,4vw,38px)} small{font:11px monospace;letter-spacing:2px} #wallet{background:#f7df92;color:#62491d;padding:12px 18px;border-radius:8px 14px 6px 10px;box-shadow:3px 3px #b49d6260} #nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0} #nav button,.inside button{border:1px solid #8d9d89;border-radius:7px 11px 5px 9px;padding:10px 14px;background:var(--green);color:#304c38;transition:translate .2s,box-shadow .2s;font-family:system-ui,sans-serif} #nav button[aria-current="page"]{background:#344d45;color:white} .inside button:hover:not(:disabled){translate:0 -3px;box-shadow:3px 5px #77916d40}.inside button:disabled{cursor:default;opacity:.75} #page{font-family:system-ui,sans-serif;min-height:270px;animation:openPage .35s ease both}.tile{background:var(--tile,#f7e7af);color:var(--tileInk,#293d4b);padding:24px;border-radius:5px 13px 8px 10px;box-shadow:4px 5px #86795720;margin:14px 0}.tile h3{font-size:clamp(20px,3vw,30px);margin:10px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.tiles .tile{margin:0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.options{display:grid;gap:9px}.options button{text-align:left;background:var(--paper);color:var(--ink)}.options .correct{background:#cce8b9;color:#264d24}.options .wrong{background:#f7caca;color:#702929}select,input{font:inherit;padding:9px;border:1px solid #8e9c88;border-radius:6px;max-width:100%}label{display:block;margin:8px 0}#notice{min-height:24px;font:14px system-ui;color:var(--ink)} .cup{font-size:80px!important;background:transparent!important;border:0!important;animation:bob 2.4s ease-in-out infinite}.cup:active{scale:.9}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}.memory button{min-height:60px;font-size:22px}.board{display:grid;grid-template-columns:repeat(3,70px);gap:6px}.board button{height:70px;font-size:26px}canvas{background:#fffdf5;border:1px solid #aaa;max-width:100%;touch-action:none;display:block}.orbit{width:180px;height:180px;border:1px dashed #8b9aab;border-radius:50%;position:relative;margin:16px auto}.sun{position:absolute;inset:65px;border-radius:50%;background:#f4b941;box-shadow:0 0 25px #eebf55}.planet{position:absolute;inset:0;animation:orbit 6s linear infinite}.planet:before{content:'';position:absolute;top:0;left:80px;width:20px;height:20px;border-radius:50%;background:#739dc5}.pageTitle{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:clamp(22px,4vw,35px);margin:4px 0 16px;text-decoration:underline;text-decoration-color:#8eac84;text-decoration-style:wavy;text-underline-offset:7px}@keyframes openPage{from{opacity:0;translate:0 12px;rotate:-.6deg}to{opacity:1;translate:0 0;rotate:0deg}}@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}@keyframes orbit{to{transform:rotate(360deg)}}@media(max-width:600px){.inside{padding:16px}.controls{flex-wrap:wrap}.headline h1{font-size:clamp(17px,5vw,28px)}.top h2{font-size:24px}.tile{padding:16px}}@media(prefers-reduced-motion:reduce){body:not(.motion-opt-in) *,body:not(.motion-opt-in) *::before,body:not(.motion-opt-in) *::after{animation:none!important;transition:none!important}body:not(.motion-opt-in) .scribble path,body:not(.motion-opt-in) .star path{stroke-dashoffset:0}}
+
+.shopArt{font-size:48px;text-align:center;color:var(--ink);padding:12px;animation:bob 3s ease-in-out infinite}

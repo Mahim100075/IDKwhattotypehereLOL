@@ -3,10 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>BobaaWorkspace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-    <p style="color: rgba(0, 110, 255, 0.795); font-size: 24px; font-weight: bold;">This is a test message.</p>
-    </p> fo
+
+    <!-- Floating programming background -->
+    <div id="code-background" aria-hidden="true"></div>
+
+    <main id="desk">
+
+        <!-- Animated notebook -->
+        <section class="paper" id="paper">
+
+            <div class="tape" aria-hidden="true"></div>
+
+            <div class="holes" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <p class="edition">
+                THE CREATIVE NOTEBOOK / 01
+            </p>
+
+            <!-- Animated title -->
+            <div class="headline">
+
+                <div class="highlight"></div>
+
+                <h1>BobaaWorkspace</h1>
+
+                <!-- Moving pencil -->
+                <div class="pencil" aria-hidden="true">
+                    <div class="eraser"></div>
+                    <div class="shaft"></div>
+                    <div class="metal"></div>
+                    <div class="point"></div>
+                </div>
+
+            </div>
+
+            <!-- Hand-drawn underline -->
+            <svg class="scribble"
+                viewBox="0 0 400 30"
+                preserveAspectRatio="none"
+                aria-hidden="true">
+
+                <path d="M5 10 Q100 2 200 12 T395 7
+                         M10 22 Q180 10 370 20" />
+
+            </svg>
+
+            <p class="subtitle">
+                Think it. Sketch it. Code it.
+            </p>
+
+            <button class="enter" id="enter">
+                Let's create! →
+            </button>
+
+            <!-- Decorative star -->
+            <svg class="star" viewBox="0 0 60 60"
+                aria-hidden="true">
+                <path d="M30 4 L36 22 L55 22
+                         L40 34 L46 53 L30 42
+                         L14 53 L20 34 L5 22
+                         L24 22 Z" />
+            </svg>
+
+            <!-- Sticky note -->
+            <div class="sticky">
+                <strong>Today's plan:</strong>
+                <p>✓ Imagine</p>
+                <p>✓ Design</p>
+                <p>□ Create!</p>
+            </div>
+
+        </section>
+
+        <!-- Decorative pen -->
+        <div class="pen" aria-hidden="true"></div>
+
+        <section id="inside" class="inside" hidden>
+<header class="top"><div><small>THE CURIOSITY NOTEBOOK / 02</small><h2>BobaaWorkspace</h2></div><strong id="wallet">0 Bobaa</strong></header>
+<nav id="nav" aria-label="Workspace sections"></nav><div id="page"></div><p id="notice" role="status"></p><button id="back">← Back to lobby</button>
+</section><!-- Animation controls -->
+        <div class="controls">
+            <button id="replay">
+                ↻ Replay Animation
+            </button>
+
+            <button id="motion" aria-pressed="false">
+                Reduce Motion
+            </button>
+        </div>
+
+    </main>
+
 </body>
 </html>

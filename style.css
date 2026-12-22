@@ -25,7 +25,7 @@ body {
 
     background-color: var(--desk);
     background-image:
-        linear-gradient(#a69d8c20 1px, transparent 1px),
+        linear-gradient(#7ee61dd8 1px, transparent 1px),
         linear-gradient(90deg, #a69d8c20 1px, transparent 1px);
 
     background-size: 25px 25px;
@@ -145,7 +145,7 @@ textarea:focus-visible {
 .headline h1 {
     position: relative;
     margin: 0;
-    font-size: clamp(23px, 6vw, 65px);
+    font-size: clamp(20x, 6vw, 65px);
     letter-spacing: -1px;
     white-space: nowrap;
 
@@ -155,7 +155,7 @@ textarea:focus-visible {
 .highlight {
     position: absolute;
     inset: 25% -2% 5%;
-    background: #f4cf5899;
+    background: #ee8002;
     transform: rotate(-2deg);
 
     clip-path: polygon(
@@ -215,8 +215,8 @@ textarea:focus-visible {
     height: 13px;
 
     background: repeating-linear-gradient(
-        #abb1b5 0px,
-        #d9dde0 3px,
+        #539bcc 0px,
+        #566977 3px,
         #a5afb7 4px
     );
 }
@@ -403,7 +403,7 @@ textarea:focus-visible {
     white-space: nowrap;
     opacity: 0.2;
 
-    animation: codeFloat 18s linear infinite;
+    animation: codeFloat 20s linear infinite;
 }
 
 /* =====================================
@@ -573,7 +573,7 @@ textarea:focus-visible {
     }
 
     15%, 85% {
-        opacity: 0.22;
+        opacity: 0.32;
     }
 
     100% {
@@ -615,7 +615,7 @@ body.still .pencil {
     }
 
     .headline h1 {
-        font-size: clamp(18px, 5.4vw, 32px);
+        font-size: clamp(18px, 5.5vw, 32px);
     }
 
     .sticky {
@@ -631,7 +631,7 @@ body.still .pencil {
     }
 
     .pencil {
-        scale: 0.7;
+        scale: 0.65;
         transform-origin: bottom;
     }
 
